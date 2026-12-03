@@ -91,10 +91,10 @@ footer{text-align:center;color:var(--ink-2);font-size:13px;padding:8px 16px 24px
 </style>
 </head>
 <body>
-<header class="g"><p class="e">Pedidos</p><h1 id="loja">Céus Confeitaria</h1><p>Monte seu pedido e envie pelo WhatsApp · entrega ou retirada</p></header>
+<header class="g"><p class="e" id="h-e">Pedidos</p><h1 id="loja">Céus Confeitaria</h1><p id="h-s">Monte seu pedido e envie pelo WhatsApp · entrega ou retirada</p></header>
 <nav class="g" id="cats" aria-label="Categorias"></nav>
 <main class="g" id="menu"></main>
-<footer>Pagamento por PIX antecipado. Preços em reais.</footer>
+<footer id="rod">Pagamento por PIX antecipado. Preços em reais.</footer>
 
 <div class="bar" id="bar" hidden role="button" tabindex="0" aria-label="Ver pedido"><button id="bar-go" type="button">Ver pedido →</button><div class="t"><div id="bar-q" style="font-size:13px;opacity:.85">0 itens</div><b id="bar-v">R$ 0,00</b></div></div>
 
@@ -199,13 +199,16 @@ const CONFIG = {
  "pedidoMinimo": 0
 };
 // ================================================================
-const PRODUTOS = [{"id": "sal01", "nome": "Croissant Tradicional", "preco": 1200, "categoria": "Fornada da Semana", "descricao": "Croissant folhado clássico amanteigado, sem recheio.", "foto": "", "restam": null, "disponivel": true}, {"id": "fds05", "nome": "Muffin de Banana", "preco": 1200, "categoria": "Fornada da Semana", "descricao": "Bolinho super fofinho de banana, com crosta crocante de canela e nozes", "foto": "", "restam": null, "disponivel": true}, {"id": "fds07", "nome": "Pão de Batata Recheado", "preco": 1200, "categoria": "Fornada da Semana", "descricao": "O famoso pão de batata fofinho, recheado com mussarela e requeijão, tamanho individual.", "foto": "", "restam": null, "disponivel": true}, {"id": "fds06", "nome": "Muffin de Blueberry", "preco": 1400, "categoria": "Fornada da Semana", "descricao": "Bolinho super fofinho de limão, assado com blueberries, e crosta crocante com amêndoas.", "foto": "", "restam": null, "disponivel": true}, {"id": "fds08", "nome": "Cookie NY Chocolate", "preco": 1800, "categoria": "Fornada da Semana", "descricao": "Cookie estilo nova york, alto, molhadinho por dentro e crocante por fora. Com pedaços de chocolate branco.", "foto": "", "restam": null, "disponivel": true}, {"id": "fds04", "nome": "Brownie de Colher", "preco": 2200, "categoria": "Fornada da Semana", "descricao": "Brownie super chocolatudo, assado com pedaços de chocolate, ideal para comer quentinho de colher.", "foto": "", "restam": null, "disponivel": true}, {"id": "fds03", "nome": "Cookie de Colher", "preco": 2200, "categoria": "Fornada da Semana", "descricao": "Cookie tradicional americano, recheado com nutella de verdade, assado em formato para comer de colher.", "foto": "", "restam": null, "disponivel": true}, {"id": "fds02", "nome": "Pão de Batata", "preco": 2500, "categoria": "Fornada da Semana", "descricao": "Pão de batata artesanal inteiro, ótimo para sanduíches 550g", "foto": "", "restam": null, "disponivel": true}, {"id": "fds01", "nome": "Bolo de Cenoura", "preco": 4000, "categoria": "Fornada da Semana", "descricao": "Bolo de cenoura artesanal, com cobertura de chocolate super cremosa. 20cm", "foto": "", "restam": null, "disponivel": true}];
+const PRODUTOS = [{"id": "sal01", "nome": "Croissant Tradicional", "preco": 1200, "categoria": "Fornada da Semana", "descricao": "Croissant folhado clássico amanteigado, sem recheio.", "foto": "", "restam": null, "disponivel": true}, {"id": "fds05", "nome": "Muffin de Banana", "preco": 1200, "categoria": "Fornada da Semana", "descricao": "Bolinho super fofinho de banana, com crosta crocante de canela e nozes", "foto": "", "restam": null, "disponivel": true}, {"id": "fds07", "nome": "Pão de Batata Recheado", "preco": 1200, "categoria": "Fornada da Semana", "descricao": "O famoso pão de batata fofinho, recheado com mussarela e requeijão, tamanho individual.", "foto": "", "restam": null, "disponivel": false}, {"id": "fds06", "nome": "Muffin de Blueberry", "preco": 1400, "categoria": "Fornada da Semana", "descricao": "Bolinho super fofinho de limão, assado com blueberries, e crosta crocante com amêndoas.", "foto": "", "restam": null, "disponivel": true}, {"id": "fds08", "nome": "Cookie NY Chocolate", "preco": 1800, "categoria": "Fornada da Semana", "descricao": "Cookie estilo nova york, alto, molhadinho por dentro e crocante por fora. Com pedaços de chocolate branco.", "foto": "", "restam": null, "disponivel": true}, {"id": "fds04", "nome": "Brownie de Colher", "preco": 2200, "categoria": "Fornada da Semana", "descricao": "Brownie super chocolatudo, assado com pedaços de chocolate, ideal para comer quentinho de colher.", "foto": "", "restam": null, "disponivel": true}, {"id": "fds03", "nome": "Cookie de Colher", "preco": 2200, "categoria": "Fornada da Semana", "descricao": "Cookie tradicional americano, recheado com nutella de verdade, assado em formato para comer de colher.", "foto": "", "restam": null, "disponivel": false}, {"id": "fds02", "nome": "Pão de Batata", "preco": 2500, "categoria": "Fornada da Semana", "descricao": "Pão de batata artesanal inteiro, ótimo para sanduíches 550g", "foto": "", "restam": null, "disponivel": false}, {"id": "fds01", "nome": "Bolo de Cenoura", "preco": 4000, "categoria": "Fornada da Semana", "descricao": "Bolo de cenoura artesanal, com cobertura de chocolate super cremosa. 20cm", "foto": "", "restam": null, "disponivel": true}];
 (() => {
 "use strict";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const BRL=new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"});
 const money=c=>BRL.format((c||0)/100);
+// modo evento (endereço com ?evento): só mostra o cardápio, sem pedido pelo WhatsApp
+const EVENTO=/[?&]evento\b/.test(location.search);
+if (EVENTO){ $("#h-e").textContent="Cardápio"; $("#h-s").textContent="Escolha com calma e faça seu pedido no caixa"; $("#rod").textContent="Preços em reais. Pedidos e pagamento no caixa."; document.title=CONFIG.loja+" · Cardápio"; }
 const cart={}; let modo="E"; let entrega={km:null,taxa:null,fora:false};
 $("#loja").textContent=CONFIG.loja;
 
@@ -216,6 +219,7 @@ const prod=id=>LISTA.find(x=>x.id===id);
 const limite=p=>p&&p.restam!=null?p.restam:Infinity;
 function card(p){ const q=cart[p.id]||0;
   if (p.disponivel===false) return `<div class="ft"><span class="pr">${money(p.preco)}</span><span class="esgt">Esgotado</span></div>`;
+  if (EVENTO) return `<div class="ft"><span class="pr">${money(p.preco)}</span></div>`;
   const cheio=q>=limite(p);
   return `<div class="ft"><span class="pr">${money(p.preco)}</span>${q?`<span class="step"><button data-m="-" data-id="${p.id}" aria-label="Tirar um ${esc(p.nome)}">−</button><span>${q}</span><button data-m="+" data-id="${p.id}" aria-label="Mais um ${esc(p.nome)}" ${cheio?"disabled":""}>+</button></span>`:`<button class="add" data-m="+" data-id="${p.id}">Adicionar</button>`}</div>`; }
 function desenhar(){
@@ -246,7 +250,7 @@ document.addEventListener("visibilitychange",()=>{ if(!document.hidden) lerEstoq
 
 const itens=()=>Object.entries(cart).filter(([,q])=>q>0).map(([id,q])=>({p:prod(id),q})).filter(x=>x.p);
 const subtotal=()=>itens().reduce((s,{p,q})=>s+p.preco*q,0);
-function mudar(id,d){ const p=prod(id); if(!p||p.disponivel===false) return;
+function mudar(id,d){ const p=prod(id); if(EVENTO||!p||p.disponivel===false) return;
   const novo=Math.max(0,(cart[id]||0)+d); if (d>0 && novo>limite(p)) return mostrarAviso(`Só restam ${limite(p)} de ${p.nome}.`);
   cart[id]=novo; if(!cart[id]) delete cart[id];
   const el=document.querySelector(`[data-card="${id}"]`); if(el) el.innerHTML=card(p); atualizar(); }
@@ -254,7 +258,7 @@ document.addEventListener("click",e=>{ const b=e.target.closest("button[data-id]
 
 function atualizar(){
   const n=itens().reduce((s,{q})=>s+q,0), sub=subtotal();
-  $("#bar").hidden=!n; $("#bar-q").textContent=`${n} ${n===1?"item":"itens"}`; $("#bar-v").textContent=money(sub);
+  $("#bar").hidden=!n||EVENTO; $("#bar-q").textContent=`${n} ${n===1?"item":"itens"}`; $("#bar-v").textContent=money(sub);
   $("#lns").innerHTML = n ? itens().map(({p,q})=>`<div class="ln"><span class="n">${esc(p.nome)}</span><span class="step"><button data-m="-" data-id="${p.id}" aria-label="Tirar um">−</button><span>${q}</span><button data-m="+" data-id="${p.id}" aria-label="Mais um">+</button></span><span class="v">${money(p.preco*q)}</span></div>`).join("") : `<p class="hint">Seu pedido está vazio.</p>`;
   const tx = modo==="E" ? entrega.taxa : 0;
   $("#t-sub").textContent=money(sub); $("#t-tx-row").hidden = modo!=="E";
